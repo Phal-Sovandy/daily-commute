@@ -307,6 +307,14 @@ button {
   left: calc(274 * var(--u));
   width: calc(80 * var(--u));
 }
+#br {
+  left: calc(26 * var(--u));
+  top: calc(650 * var(--u));
+  width: calc(328 * var(--u));
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
 .sm:hover,
 .sm[aria-expanded='true'] {
   background: var(--y);
@@ -770,6 +778,10 @@ kbd {
   top: auto;
   bottom: calc(64 * var(--u));
 }
+.short #br {
+  top: auto;
+  bottom: calc(72 * var(--u) + max(44px, 52 * var(--u)));
+}
 /* tall screens (phones and narrow windows): everything stacks from the bottom edge */
 .tall {
   display: flex;
@@ -823,11 +835,14 @@ kbd {
   margin-inline: auto;
   display: grid;
   gap: calc(14 * var(--u)) 10px;
-  grid-template: 'h s a e' 'f f f f' 'g g g g'/1fr 0.85fr 0.7fr 1.35fr;
+  grid-template: 'h s a e' 'r r r r' 'f f f f' 'g g g g'/1fr 0.85fr 0.7fr 1.35fr;
   column-gap: 7px;
 }
 .tall #ba {
   grid-area: a;
+}
+.tall #br {
+  grid-area: r;
 }
 .tall #pole {
   display: none;
