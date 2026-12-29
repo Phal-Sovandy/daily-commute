@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ផ្លូវទៅឋានសួគ៌ក្រោមមេឃ Daily Commute</title>
+<meta name="description" content="A browser 3D driving game about getting to class at CADT, Phnom Penh. Created by Phal Sovandy with Claude.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4fc4'/%3E%3Cpath d='M8 24 14 8h4l6 16M16 11v3M16 17v3' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kantumruy-pro@6.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/kantumruy-pro@6.0.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/moul@6.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fasthand@6.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto-condensed@6.0.1/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto-condensed@6.0.1/latin-900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/battambang@6.0.0/700.css">
+<link rel="stylesheet" href="styles/main.css"></head><body>
+<canvas id="view" aria-label="3D view of the ride to CADT"></canvas>
+
+<main id="menu">
+  <img id="splash" src="assets/img/street.jpg" alt="">
+  <h1 aria-label="ផ្លូវទៅឋានសួគ៌ក្រោមមេឃ Daily Commute"><svg id="logo" viewBox="0 0 900 330" aria-hidden="true"><text fill="#0a1a3f" stroke="#0a1a3f" stroke-width="17" stroke-linejoin="round" transform="translate(6 8)" ><tspan x="12" y="132">ផ្លូវទៅឋានសួគ៌</tspan><tspan x="310" y="278">ក្រោមមេឃ</tspan></text><text fill="#fff" stroke="#fff" stroke-width="17" stroke-linejoin="round" ><tspan x="12" y="132">ផ្លូវទៅឋានសួគ៌</tspan><tspan x="310" y="278">ក្រោមមេឃ</tspan></text><text fill="#0b4fc4" stroke="#0b4fc4" stroke-width="2.6" ><tspan x="12" y="132">ផ្លូវទៅឋានសួគ៌</tspan><tspan x="310" y="278">ក្រោមមេឃ</tspan></text></svg><span class="en road" aria-hidden="true">Daily Commute</span></h1>
+  <section id="ride" aria-label="Choose your ride">
+    <div id="who"><div class="plate white" id="id"><small lang="km">ភ្នំពេញ</small><h2 id="vn" class="road"></h2><p id="vk"></p></div><dl class="plate" id="bars"><dt>Speed</dt><dd><i></i></dd><dt>Pick-up</dt><dd><i></i></dd><dt>Turning</dt><dd><i></i></dd></dl></div>
+    <div id="cars" role="group" aria-label="Vehicles"></div>
+  </section>
+  <div id="post"><div id="pole"></div>
+    <section class="plate" id="start"><h2 class="road" id="sl">Start from<span lang="km">ចេញដំណើរពី</span></h2><div id="stops" role="radiogroup" aria-labelledby="sl"><button class="row" role="radio" data-v="random"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M1 6h5l9 12h3M1 18h5l2.4-3.2M12.4 9.4 15 6h3"/><path d="M17 1.2 23.5 6 17 10.8ZM17 13.2 23.5 18 17 22.8Z" fill="currentColor" stroke="none"/></svg><span>Random</span></button><button class="row" role="radio" data-v="bridge"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(0deg)"><path d="M12 1.5 21.5 11.5H15.2V22.5H8.8V11.5H2.5Z" fill="currentColor"/></svg><span>Kilometre 6 bridge</span></button><button class="row" role="radio" data-v="chroy"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M12 1.5 21.5 11.5H15.2V22.5H8.8V11.5H2.5Z" fill="currentColor"/></svg><span>Chroy Changvar</span></button><button class="row" role="radio" data-v="garden"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(90deg)"><path d="M12 1.5 21.5 11.5H15.2V22.5H8.8V11.5H2.5Z" fill="currentColor"/></svg><span>Roundabout</span></button><button class="row" role="radio" data-v="near"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(45deg)"><path d="M12 1.5 21.5 11.5H15.2V22.5H8.8V11.5H2.5Z" fill="currentColor"/></svg><span>Prek Leap, short ride</span></button></div><select id="from" hidden><option value="random"></option><option value="bridge"></option><option value="chroy"></option><option value="garden"></option><option value="near"></option></select></section>
+    <div id="load" role="status"><span></span><em>Building the campus…</em></div>
+    <div id="go" hidden><button class="arrow" id="drive"><svg viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true"><path d="M12 1H284L339 65 284 129H12Q1 129 1 118V12Q1 1 12 1Z" fill="#ffc916"/><path d="M14 8H281L330 65 281 122H14Q8 122 8 116V14Q8 8 14 8Z" fill="none" stroke="#0a1a3f" stroke-width="4"/><g transform="translate(14 14)"><rect y="0" width="17" height="17" fill="#dd2428"/><rect y="17" width="17" height="17" fill="#fff"/><rect y="34" width="17" height="17" fill="#dd2428"/><rect y="51" width="17" height="17" fill="#fff"/><rect y="68" width="17" height="17" fill="#dd2428"/><rect y="85" width="17" height="17" fill="#fff"/></g></svg><b class="road">Ride to class</b><span lang="km">ទៅរៀន</span></button>
+      <button class="arrow" id="explore"><svg viewBox="0 0 304 68" preserveAspectRatio="none" aria-hidden="true"><path d="M10 1H266L303 34 266 67H10Q1 67 1 58V10Q1 1 10 1Z" fill="#fbfbf6"/><path d="M12 6H264L295 34 264 62H12Q6 62 6 56V12Q6 6 12 6Z" fill="none" stroke="#0b4fc4" stroke-width="3"/></svg><b class="road">Explore campus</b></button></div>
+    <button class="plate sm road" id="bh" aria-expanded="false" aria-controls="help">How to ride</button><button class="plate sm road" id="bs" aria-expanded="false" aria-controls="opts">Settings</button><button class="plate sm road" id="ba" aria-expanded="false" aria-controls="about">About</button>
+  </div>
+  <p class="fine">Created by Phal Sovandy with Claude, out of boredom. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+  <section class="plate panel" id="help" aria-label="How to ride" hidden><button class="x" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="4"><path d="M2 2l14 14M16 2 2 16"/></svg></button><h2 class="road">How to ride</h2><dl id="keys"><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Steer</dd><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Accelerate, brake</dd><dt><kbd>Space</kbd></dt><dd>Handbrake slide</dd><dt><kbd>E</kbd></dt><dd>Wheelie: hold with the accelerator, tap to stay up</dd><dt><kbd>C</kbd> <kbd>H</kbd></dt><dd>Camera, horn</dd><dt><kbd>R</kbd> <kbd>Esc</kbd></dt><dd>Back to road, pause</dd></dl>
+    <ul id="rules"><li>Park behind the Innovation Center. Three crashes and you miss class.</li><li>Pass within a metre of traffic above 45 km/h, without touching, to win back seconds.</li><li>On a bike, land a wheelie of 1.5 seconds or more to win back time. Hold it too long and you flip.</li><li>Red lights and speeding can bring the police. A ticket costs 20 seconds.</li><li>On a bike, a crash above 40 km/h throws the rider.</li></ul></section>
+  <section class="plate panel" id="about" role="dialog" aria-label="About this game" hidden><button class="x" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="4"><path d="M2 2l14 14M16 2 2 16"/></svg></button><h2 class="road">About</h2><p>Created by Phal Sovandy with Claude, out of boredom.</p>
+    <div class="who"><a href="https://github.com/Phal-Sovandy" target="_blank" rel="noopener"><i class="road" aria-hidden="true">PS</i><div><b class="road">Phal Sovandy</b><span>Creator</span><span>github.com/Phal-Sovandy</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+    <a href="https://claude.ai" target="_blank" rel="noopener"><i class="road" aria-hidden="true">C</i><div><b class="road">Claude</b><span>Co-creator. AI model made by Anthropic</span><span>claude.ai</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div></section>
+  <section class="plate panel" id="opts" aria-label="Settings" hidden><button class="x" aria-label="Close"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="4"><path d="M2 2l14 14M16 2 2 16"/></svg></button><h2 class="road">Settings</h2><div class="set">
+    <div><span>Light</span><select id="time" hidden></select></div>
+    <div><span>Traffic</span><select id="dens" hidden><option value="22">Quiet</option><option value="54">Normal</option><option value="90">Rush hour</option></select></div>
+    <div><span>Police</span><select id="cops" hidden><option value="random">Random</option><option value="strict">Strict</option><option value="off">Off</option></select></div>
+    <div><span>Graphics</span><select id="gfx" hidden><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></div></div></section>
+</main>
+
+<div id="hud" hidden>
+  <div id="flash"></div>
+  <div id="nav"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path id="arrow"/></svg><div><b id="dist"></b><span id="step"></span></div><i id="done"></i></div>
+  <div id="tr"><div id="clockbox"><span id="clock">0:00</span><span id="pips" role="img"><i></i><i></i><i></i></span></div><button id="snd" aria-label="Sound"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 7h4l5-4v14l-5-4H2z"/><path id="wave" d="M13.5 6.5a5 5 0 0 1 0 7M16 4a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="cam" aria-label="Change camera"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 5h12v10H1zM14 9l5-3v8l-5-3z"/></svg></button><button id="resc" aria-label="Back to the road"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4.5 9A6.5 6.5 0 1 1 5 13.5"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button></div>
+  <canvas id="map" width="336" height="336"></canvas>
+  <div id="speed"><svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="72" pathLength="100" stroke-dasharray="75 100"/><circle id="arc" cx="84" cy="84" r="72" pathLength="100" stroke-dasharray="0 100"/></svg><b id="kmh">0</b><span>km/h</span></div>
+  <div id="limit" aria-label="Speed limit">60</div>
+  <div id="cop" role="alert" hidden><b>Police</b><span id="copd"></span></div>
+  <div id="fly" hidden><b id="flym">0.0</b><span>m</span></div>
+  <div id="bonus" role="status"></div>
+  <div id="toast" role="status"></div>
+  <div id="touch"><div><button data-k="left" aria-label="Steer left"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14 2v16L3 10z"/></svg></button><button data-k="right" aria-label="Steer right"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 2v16l11-8z"/></svg></button></div><div><button id="lift" data-k="lift" aria-label="Wheelie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3.6"/><circle cx="17.5" cy="7" r="3.6"/><path d="M6 18 11 9l6.5-2M11 9 9 5"/></svg></button><button data-k="brake" aria-label="Brake and reverse"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4h12v12H4z"/></svg></button><button class="gas" data-k="gas" aria-label="Accelerate"><svg viewBox="0 0 20 20" fill="#152449"><path d="M2 14 10 3l8 11z"/></svg></button></div></div>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden><div class="box"><img id="poster" alt="" draggable="false"><div class="side"><h2 id="sh"></h2><p id="sp"></p><div id="stats"></div><div class="go"><button class="big" id="s1"></button><button class="alt" id="s2">Main menu</button></div><div class="keep"><button class="alt" id="save" hidden>Save photo</button><button class="alt" id="copy">Copy photo</button></div><p id="note" role="status"></p></div></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body></html>

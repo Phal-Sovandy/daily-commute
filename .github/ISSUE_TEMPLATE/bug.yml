@@ -1,0 +1,21 @@
+name: Something is broken
+description: A crash, a bug, or something you get stuck on
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game?
+      placeholder: In front of IDG, on Ah Kok 110
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser and graphics setting
+      placeholder: Laptop with Intel graphics, Chrome, Medium

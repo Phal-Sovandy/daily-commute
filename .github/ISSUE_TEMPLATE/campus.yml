@@ -1,0 +1,15 @@
+name: The campus does not look like that
+description: Something is missing, wrong or in the wrong place
+labels: [campus]
+body:
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and how is it really?
+      description: Only post photos you took yourself, without people's faces.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on campus?
