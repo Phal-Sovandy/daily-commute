@@ -20,6 +20,7 @@ If you already have Chrome, you can skip the second line and set `CHROME_PATH` t
 4. Look at your work with `npm run look` or in the browser, from rider height.
 5. Run `npm run check`, `npm test` and `npm run format`.
 6. Open a pull request to `main` with a picture from before and one from after. Write `Closes #12` in it to close issue 12 when it is merged.
+7. Vercel adds a preview link to the pull request, so anyone can play your version before it is merged. For a pull request from a fork, the maintainer may have to approve the preview first.
 
 ## Branches
 
