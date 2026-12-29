@@ -4,3 +4,4 @@ _site/
 *.log
 .env
 .vercel
+.env*.local

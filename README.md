@@ -10,6 +10,8 @@ Created by [Phal Sovandy](https://github.com/Phal-Sovandy) with Claude, out of b
 | -------------------------------------------------- | ------------------------------------------ | ------------------------------------------------ |
 | ![Riding on National Road 6](docs/images/road.jpg) | ![The CADT campus](docs/images/campus.jpg) | ![The road in front of IDG](docs/images/idg.jpg) |
 
+**[Play it now](https://daily-commute-two.vercel.app)** in a browser with WebGL 2.
+
 ## Play it on your computer
 
 You need [Node.js](https://nodejs.org) 20 or newer, a browser with WebGL 2, and an internet connection (three.js and the fonts load from a CDN).
